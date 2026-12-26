@@ -1,0 +1,18 @@
+[defaults]
+license = "MIT"
+architectures = ["aarch64", "x86_64"]
+sbom = true
+
+[packages.keylightd-bin]
+description = "Daemon and CLI for controlling Elgato Key Lights and compatible HTTP lights"
+binaries = ["keylightd", "keylightctl"]
+services = ["contrib/systemd/keylightd.service"]
+sysusers = """
+u keylightd - "Key Light Daemon" /var/lib/keylightd
+g keylightd -
+"""
+
+[packages.keylightd-tray-bin]
+description = "System tray controls for lights managed by keylightd"
+depends = ["gtk3", "webkit2gtk-4.1"]
+optdepends = ["keylightd: for local socket connection"]
