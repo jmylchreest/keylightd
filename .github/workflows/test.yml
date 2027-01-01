@@ -120,7 +120,7 @@ jobs:
           govulncheck ./cmd/... ./pkg/... ./internal/...
 
       - name: Run golangci-lint
-        uses: golangci/golangci-lint-action@v9.3.0
+        uses: golangci/golangci-lint-action@v10.0.0
 
       - name: Run tests with coverage
         run: |
